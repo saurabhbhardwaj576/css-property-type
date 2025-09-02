@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>CSS Position Properties Demo</title>
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+			background: #f9f9f9;
+			font-family: Arial, sans-serif;
+		}
+		.container {
+			display: flex;
+			justify-content: center;
+			align-items: flex-start;
+			gap: 24px;
+			margin-top: 60px;
+		}
+		.box {
+			width: 220px;
+			height: 220px;
+			background: #e0e0e0;
+			border-radius: 12px;
+			box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+		}
+		.label {
+			margin-bottom: 12px;
+			font-weight: bold;
+			font-size: 1.1em;
+		}
+		/* Small boxes for each position type */
+		.small-box {
+			width: 70px;
+			height: 70px;
+			background: #4a90e2;
+			color: #fff;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 8px;
+			font-size: 0.95em;
+			box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+		}
+		/* Static: default, no extra CSS */
+		.static-demo .small-box {
+			position: static;
+		}
+		/* Relative: offset from normal position */
+		.relative-demo .small-box {
+			position: relative;
+			top: 20px;
+			left: 20px;
+			background: #50e3c2;
+		}
+		/* Absolute: positioned to nearest ancestor with position other than static */
+		.absolute-demo {
+			position: relative;
+		}
+		.absolute-demo .small-box {
+			position: absolute;
+			top: 20px;
+			right: 20px;
+			background: #f5a623;
+		}
+		/* Fixed: positioned relative to viewport */
+		.fixed-demo .small-box {
+			position: fixed;
+			bottom: 30px;
+			left: 30px;
+			background: #d0021b;
+			z-index: 10;
+		}
+		/* Add a note for fixed box */
+		.fixed-note {
+			font-size: 0.85em;
+			color: #d0021b;
+			margin-top: 8px;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="box static-demo">
+			<div class="label">Static</div>
+			<div class="small-box">static</div>
+		</div>
+		<div class="box relative-demo">
+			<div class="label">Relative</div>
+			<div class="small-box">relative</div>
+		</div>
+		<div class="box absolute-demo">
+			<div class="label">Absolute</div>
+			<div class="small-box">absolute</div>
+		</div>
+		<div class="box fixed-demo">
+			<div class="label">Fixed</div>
+			<div class="small-box">fixed</div>
+			<div class="fixed-note">(Scroll or resize to see effect)</div>
+		</div>
+	</div>
+</body>
+</html>
